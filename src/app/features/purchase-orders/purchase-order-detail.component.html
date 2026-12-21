@@ -1,0 +1,73 @@
+<a routerLink="/purchase-orders" class="back-link">‹ Back to purchase orders</a>
+
+<div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+<p class="muted" *ngIf="loading">Loading purchase order…</p>
+
+<ng-container *ngIf="!loading && order as po">
+  <div class="page-header">
+    <div>
+      <h1>
+        {{ po.poNumber }}
+        <app-po-status-badge [status]="po.status"></app-po-status-badge>
+      </h1>
+      <p class="muted">Created by {{ po.createdBy }} on {{ po.orderDate | date: 'medium' }}</p>
+    </div>
+    <div class="button-row">
+      <a *ngIf="canEdit" [routerLink]="['edit']" class="btn btn-outline">Edit</a>
+      <button
+        *ngFor="let action of actions"
+        type="button"
+        class="btn"
+        [ngClass]="action.style"
+        [disabled]="busy"
+        (click)="changeStatus(action)"
+      >
+        {{ action.label }}
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <dl class="details">
+      <dt>Supplier</dt>
+      <dd>{{ po.supplierName }}</dd>
+      <dt>Last updated</dt>
+      <dd>{{ po.updatedAt | date: 'medium' }}</dd>
+      <dt>Notes</dt>
+      <dd>{{ po.notes || '—' }}</dd>
+    </dl>
+  </div>
+
+  <div class="card table-card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th class="num">Quantity</th>
+            <th class="num">Unit price</th>
+            <th class="num">Line total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let line of po.lines">
+            <td>{{ line.productName }}</td>
+            <td class="num">{{ line.quantity | number }}</td>
+            <td class="num">{{ line.unitPrice | currency: 'EUR' }}</td>
+            <td class="num">{{ line.quantity * line.unitPrice | currency: 'EUR' }}</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3" class="num"><strong>Total</strong></td>
+            <td class="num"><strong>{{ po.total | currency: 'EUR' }}</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <p class="muted" *ngIf="actions.length === 0 && po.status !== 'Received' && po.status !== 'Cancelled'">
+    Your role cannot change this order's status.
+  </p>
+</ng-container>

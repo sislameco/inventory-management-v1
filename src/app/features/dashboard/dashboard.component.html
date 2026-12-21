@@ -1,0 +1,56 @@
+<div class="page-header">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="muted">Welcome back, {{ userName }}.</p>
+  </div>
+  <button type="button" class="btn btn-outline" (click)="reload()">Refresh</button>
+</div>
+
+<ng-container *ngIf="view$ | async as view; else loadingTpl">
+  <div class="alert alert-danger" *ngIf="view.error">
+    {{ view.error }}
+    <button type="button" class="btn btn-sm" (click)="reload()">Try again</button>
+  </div>
+
+  <ng-container *ngIf="view.summary as s">
+    <div class="stats">
+      <app-stat-card label="Products" [value]="s.totalProducts" [hint]="s.activeProducts + ' active'"></app-stat-card>
+      <app-stat-card label="Units in stock" [value]="s.totalUnits | number" hint="Stock value {{ s.stockValue | currency: 'EUR' }}"></app-stat-card>
+      <app-stat-card
+        label="Low or out of stock"
+        [value]="s.lowStock.length"
+        [hint]="s.outOfStockCount + ' out of stock'"
+        [tone]="s.lowStock.length > 0 ? 'warning' : 'success'"
+      ></app-stat-card>
+      <app-stat-card label="Purchase orders" [value]="s.totalOrders" [hint]="s.openOrders + ' open'"></app-stat-card>
+      <app-stat-card label="Open order value" [value]="s.openOrderValue | currency: 'EUR'" hint="Draft, submitted and approved"></app-stat-card>
+      <app-stat-card label="Received value" [value]="s.receivedValue | currency: 'EUR'" tone="success"></app-stat-card>
+    </div>
+
+    <div class="dashboard-grid">
+      <section class="card">
+        <h2>Low-stock alerts</h2>
+        <app-low-stock-list [products]="s.lowStock" [canReorder]="canReorder" (reorder)="onReorder($event)"></app-low-stock-list>
+      </section>
+
+      <section class="card">
+        <h2>Orders by status</h2>
+        <app-status-breakdown [counts]="s.statusCounts"></app-status-breakdown>
+
+        <h2 class="spaced">Recent orders</h2>
+        <ul class="recent">
+          <li *ngFor="let order of s.recentOrders">
+            <a [routerLink]="['/purchase-orders', order.id]" class="mono">{{ order.poNumber }}</a>
+            <span>{{ order.supplierName }}</span>
+            <app-po-status-badge [status]="order.status"></app-po-status-badge>
+            <span class="num">{{ order.total | currency: 'EUR' }}</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </ng-container>
+</ng-container>
+
+<ng-template #loadingTpl>
+  <p class="muted">Loading dashboard…</p>
+</ng-template>

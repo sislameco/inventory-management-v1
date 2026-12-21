@@ -1,0 +1,71 @@
+<div class="page-header">
+  <div>
+    <h1>Purchase orders</h1>
+    <p class="muted">Orders to suppliers, from draft to received.</p>
+  </div>
+  <a *appHasPermission="'po.manage'" routerLink="new" class="btn btn-primary">+ New purchase order</a>
+</div>
+
+<div class="card filters">
+  <input type="search" placeholder="Search by PO number, supplier or product…" [formControl]="searchControl" />
+  <select [formControl]="statusControl" aria-label="Status">
+    <option value="">All statuses</option>
+    <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+  </select>
+</div>
+
+<ng-container *ngIf="state$ | async as state">
+  <div class="alert alert-danger" *ngIf="state.error">
+    {{ state.error }}
+    <button type="button" class="btn btn-sm" (click)="reload()">Try again</button>
+  </div>
+
+  <div class="card table-card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>PO number</th>
+            <th>Supplier</th>
+            <th>Order date</th>
+            <th>Status</th>
+            <th class="num">Items</th>
+            <th class="num">Total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="state.loading && !state.result">
+            <td colspan="7" class="center muted">Loading purchase orders…</td>
+          </tr>
+          <tr *ngIf="!state.loading && state.result && state.result.items.length === 0">
+            <td colspan="7" class="center muted">No purchase orders match these filters.</td>
+          </tr>
+          <tr *ngFor="let order of state.result?.items; trackBy: trackById">
+            <td><a [routerLink]="[order.id]" class="mono">{{ order.poNumber }}</a></td>
+            <td>{{ order.supplierName }}</td>
+            <td>{{ order.orderDate | date: 'mediumDate' }}</td>
+            <td><app-po-status-badge [status]="order.status"></app-po-status-badge></td>
+            <td class="num">{{ order.lines.length }}</td>
+            <td class="num">{{ order.total | currency: 'EUR' }}</td>
+            <td class="actions">
+              <a [routerLink]="[order.id]" class="btn btn-sm">View</a>
+              <a *ngIf="canEdit(order)" [routerLink]="[order.id, 'edit']" class="btn btn-sm">Edit</a>
+              <button *ngIf="canDelete(order)" type="button" class="btn btn-sm btn-danger-outline" (click)="delete(order)">
+                Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <app-pagination
+      *ngIf="state.result as result"
+      [page]="result.page"
+      [pageSize]="result.pageSize"
+      [total]="result.total"
+      (pageChange)="goToPage($event)"
+    ></app-pagination>
+  </div>
+</ng-container>

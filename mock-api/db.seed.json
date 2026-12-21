@@ -1,0 +1,497 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password": "admin123",
+      "fullName": "Md. Saiful Islam",
+      "role": "Administrator"
+    },
+    {
+      "id": 2,
+      "username": "manager",
+      "password": "manager123",
+      "fullName": "Karim Hossain",
+      "role": "InventoryManager"
+    },
+    {
+      "id": 3,
+      "username": "buyer",
+      "password": "buyer123",
+      "fullName": "Nadia Chowdhury",
+      "role": "PurchasingOfficer"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Electronics"
+    },
+    {
+      "id": 2,
+      "name": "Office Supplies"
+    },
+    {
+      "id": 3,
+      "name": "Furniture"
+    },
+    {
+      "id": 4,
+      "name": "Networking"
+    },
+    {
+      "id": 5,
+      "name": "Cleaning"
+    }
+  ],
+  "suppliers": [
+    {
+      "id": 1,
+      "name": "TechSource Ltd",
+      "email": "sales@techsource.example",
+      "phone": "+353 1 555 0101"
+    },
+    {
+      "id": 2,
+      "name": "OfficeHub Supplies",
+      "email": "orders@officehub.example",
+      "phone": "+353 1 555 0102"
+    },
+    {
+      "id": 3,
+      "name": "Dublin Furniture Co.",
+      "email": "hello@dublinfurniture.example",
+      "phone": "+353 1 555 0103"
+    },
+    {
+      "id": 4,
+      "name": "NetLink Distribution",
+      "email": "trade@netlink.example",
+      "phone": "+353 1 555 0104"
+    },
+    {
+      "id": 5,
+      "name": "CleanPro Wholesale",
+      "email": "sales@cleanpro.example",
+      "phone": "+353 1 555 0105"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "sku": "ELE-1001",
+      "name": "Laptop 14\"",
+      "categoryId": 1,
+      "categoryName": "Electronics",
+      "price": 950,
+      "quantity": 12,
+      "reorderLevel": 5,
+      "isActive": true,
+      "stockStatus": "in"
+    },
+    {
+      "id": 2,
+      "sku": "ELE-1002",
+      "name": "27\" Monitor",
+      "categoryId": 1,
+      "categoryName": "Electronics",
+      "price": 230,
+      "quantity": 4,
+      "reorderLevel": 6,
+      "isActive": true,
+      "stockStatus": "low"
+    },
+    {
+      "id": 3,
+      "sku": "ELE-1003",
+      "name": "Wireless Mouse",
+      "categoryId": 1,
+      "categoryName": "Electronics",
+      "price": 18.5,
+      "quantity": 85,
+      "reorderLevel": 20,
+      "isActive": true,
+      "stockStatus": "in"
+    },
+    {
+      "id": 4,
+      "sku": "ELE-1004",
+      "name": "Mechanical Keyboard",
+      "categoryId": 1,
+      "categoryName": "Electronics",
+      "price": 65,
+      "quantity": 0,
+      "reorderLevel": 10,
+      "isActive": true,
+      "stockStatus": "out"
+    },
+    {
+      "id": 5,
+      "sku": "ELE-1005",
+      "name": "USB-C Docking Station",
+      "categoryId": 1,
+      "categoryName": "Electronics",
+      "price": 140,
+      "quantity": 9,
+      "reorderLevel": 5,
+      "isActive": true,
+      "stockStatus": "in"
+    },
+    {
+      "id": 6,
+      "sku": "ELE-1006",
+      "name": "HD Webcam",
+      "categoryId": 1,
+      "categoryName": "Electronics",
+      "price": 55,
+      "quantity": 3,
+      "reorderLevel": 5,
+      "isActive": true,
+      "stockStatus": "low"
+    },
+    {
+      "id": 7,
+      "sku": "OFF-2001",
+      "name": "A4 Paper (500 sheets)",
+      "categoryId": 2,
+      "categoryName": "Office Supplies",
+      "price": 6.5,
+      "quantity": 320,
+      "reorderLevel": 100,
+      "isActive": true,
+      "stockStatus": "in"
+    },
+    {
+      "id": 8,
+      "sku": "OFF-2002",
+      "name": "Ballpoint Pens (box of 50)",
+      "categoryId": 2,
+      "categoryName": "Office Supplies",
+      "price": 9.75,
+      "quantity": 40,
+      "reorderLevel": 25,
+      "isActive": true,
+      "stockStatus": "in"
+    },
+    {
+      "id": 9,
+      "sku": "OFF-2003",
+      "name": "Stapler",
+      "categoryId": 2,
+      "categoryName": "Office Supplies",
+      "price": 7.2,
+      "quantity": 15,
+      "reorderLevel": 10,
+      "isActive": true,
+      "stockStatus": "in"
+    },
+    {
+      "id": 10,
+      "sku": "OFF-2004",
+      "name": "Sticky Notes Pack",
+      "categoryId": 2,
+      "categoryName": "Office Supplies",
+      "price": 4.4,
+      "quantity": 8,
+      "reorderLevel": 30,
+      "isActive": true,
+      "stockStatus": "low"
+    },
+    {
+      "id": 11,
+      "sku": "OFF-2005",
+      "name": "Whiteboard Markers",
+      "categoryId": 2,
+      "categoryName": "Office Supplies",
+      "price": 11,
+      "quantity": 0,
+      "reorderLevel": 15,
+      "isActive": true,
+      "stockStatus": "out"
+    },
+    {
+      "id": 12,
+      "sku": "FUR-3001",
+      "name": "Ergonomic Office Chair",
+      "categoryId": 3,
+      "categoryName": "Furniture",
+      "price": 210,
+      "quantity": 7,
+      "reorderLevel": 4,
+      "isActive": true,
+      "stockStatus": "in"
+    },
+    {
+      "id": 13,
+      "sku": "FUR-3002",
+      "name": "Standing Desk",
+      "categoryId": 3,
+      "categoryName": "Furniture",
+      "price": 480,
+      "quantity": 2,
+      "reorderLevel": 3,
+      "isActive": true,
+      "stockStatus": "low"
+    },
+    {
+      "id": 14,
+      "sku": "FUR-3003",
+      "name": "Filing Cabinet",
+      "categoryId": 3,
+      "categoryName": "Furniture",
+      "price": 160,
+      "quantity": 6,
+      "reorderLevel": 2,
+      "isActive": true,
+      "stockStatus": "in"
+    },
+    {
+      "id": 15,
+      "sku": "FUR-3004",
+      "name": "Meeting Table",
+      "categoryId": 3,
+      "categoryName": "Furniture",
+      "price": 620,
+      "quantity": 1,
+      "reorderLevel": 1,
+      "isActive": true,
+      "stockStatus": "low"
+    },
+    {
+      "id": 16,
+      "sku": "NET-4001",
+      "name": "24-Port Switch",
+      "categoryId": 4,
+      "categoryName": "Networking",
+      "price": 310,
+      "quantity": 5,
+      "reorderLevel": 2,
+      "isActive": true,
+      "stockStatus": "in"
+    },
+    {
+      "id": 17,
+      "sku": "NET-4002",
+      "name": "Wi-Fi Access Point",
+      "categoryId": 4,
+      "categoryName": "Networking",
+      "price": 150,
+      "quantity": 11,
+      "reorderLevel": 4,
+      "isActive": true,
+      "stockStatus": "in"
+    },
+    {
+      "id": 18,
+      "sku": "NET-4003",
+      "name": "Cat6 Cable 3m",
+      "categoryId": 4,
+      "categoryName": "Networking",
+      "price": 4.9,
+      "quantity": 140,
+      "reorderLevel": 50,
+      "isActive": true,
+      "stockStatus": "in"
+    },
+    {
+      "id": 19,
+      "sku": "NET-4004",
+      "name": "Router",
+      "categoryId": 4,
+      "categoryName": "Networking",
+      "price": 190,
+      "quantity": 0,
+      "reorderLevel": 2,
+      "isActive": true,
+      "stockStatus": "out"
+    },
+    {
+      "id": 20,
+      "sku": "CLN-5001",
+      "name": "Hand Sanitiser 500ml",
+      "categoryId": 5,
+      "categoryName": "Cleaning",
+      "price": 3.8,
+      "quantity": 60,
+      "reorderLevel": 40,
+      "isActive": true,
+      "stockStatus": "in"
+    },
+    {
+      "id": 21,
+      "sku": "CLN-5002",
+      "name": "Disinfectant Wipes",
+      "categoryId": 5,
+      "categoryName": "Cleaning",
+      "price": 5.5,
+      "quantity": 22,
+      "reorderLevel": 30,
+      "isActive": true,
+      "stockStatus": "low"
+    },
+    {
+      "id": 22,
+      "sku": "CLN-5003",
+      "name": "Microfibre Cloths",
+      "categoryId": 5,
+      "categoryName": "Cleaning",
+      "price": 8,
+      "quantity": 35,
+      "reorderLevel": 15,
+      "isActive": true,
+      "stockStatus": "in"
+    },
+    {
+      "id": 23,
+      "sku": "CLN-5004",
+      "name": "Bin Liners (roll)",
+      "categoryId": 5,
+      "categoryName": "Cleaning",
+      "price": 6,
+      "quantity": 90,
+      "reorderLevel": 40,
+      "isActive": false,
+      "stockStatus": "in"
+    }
+  ],
+  "purchase-orders": [
+    {
+      "id": 1,
+      "poNumber": "PO-1001",
+      "supplierId": 1,
+      "supplierName": "TechSource Ltd",
+      "orderDate": "2026-11-30T09:00:00.000Z",
+      "status": "Received",
+      "notes": "Laptops for the new starters.",
+      "lines": [
+        {
+          "productId": 1,
+          "productName": "Laptop 14\"",
+          "quantity": 5,
+          "unitPrice": 900
+        }
+      ],
+      "total": 4500,
+      "createdBy": "Nadia Chowdhury",
+      "updatedAt": "2026-11-30T09:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "poNumber": "PO-1002",
+      "supplierId": 2,
+      "supplierName": "OfficeHub Supplies",
+      "orderDate": "2026-12-08T09:00:00.000Z",
+      "status": "Approved",
+      "notes": "Monthly stationery order.",
+      "lines": [
+        {
+          "productId": 7,
+          "productName": "A4 Paper (500 sheets)",
+          "quantity": 200,
+          "unitPrice": 6
+        },
+        {
+          "productId": 8,
+          "productName": "Ballpoint Pens (box of 50)",
+          "quantity": 30,
+          "unitPrice": 9.5
+        }
+      ],
+      "total": 1485,
+      "createdBy": "Nadia Chowdhury",
+      "updatedAt": "2026-12-08T09:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "poNumber": "PO-1003",
+      "supplierId": 3,
+      "supplierName": "Dublin Furniture Co.",
+      "orderDate": "2026-12-14T09:00:00.000Z",
+      "status": "Submitted",
+      "notes": "",
+      "lines": [
+        {
+          "productId": 13,
+          "productName": "Standing Desk",
+          "quantity": 3,
+          "unitPrice": 450
+        }
+      ],
+      "total": 1350,
+      "createdBy": "Nadia Chowdhury",
+      "updatedAt": "2026-12-14T09:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "poNumber": "PO-1004",
+      "supplierId": 4,
+      "supplierName": "NetLink Distribution",
+      "orderDate": "2026-12-17T09:00:00.000Z",
+      "status": "Draft",
+      "notes": "Replace the broken routers.",
+      "lines": [
+        {
+          "productId": 19,
+          "productName": "Router",
+          "quantity": 4,
+          "unitPrice": 180
+        },
+        {
+          "productId": 18,
+          "productName": "Cat6 Cable 3m",
+          "quantity": 100,
+          "unitPrice": 4.5
+        }
+      ],
+      "total": 1170,
+      "createdBy": "Nadia Chowdhury",
+      "updatedAt": "2026-12-17T09:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "poNumber": "PO-1005",
+      "supplierId": 5,
+      "supplierName": "CleanPro Wholesale",
+      "orderDate": "2026-12-11T09:00:00.000Z",
+      "status": "Cancelled",
+      "notes": "Ordered by mistake.",
+      "lines": [
+        {
+          "productId": 21,
+          "productName": "Disinfectant Wipes",
+          "quantity": 40,
+          "unitPrice": 5
+        }
+      ],
+      "total": 200,
+      "createdBy": "Nadia Chowdhury",
+      "updatedAt": "2026-12-11T09:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "poNumber": "PO-1006",
+      "supplierId": 1,
+      "supplierName": "TechSource Ltd",
+      "orderDate": "2026-12-19T09:00:00.000Z",
+      "status": "Draft",
+      "notes": "",
+      "lines": [
+        {
+          "productId": 4,
+          "productName": "Mechanical Keyboard",
+          "quantity": 15,
+          "unitPrice": 60
+        },
+        {
+          "productId": 2,
+          "productName": "27\" Monitor",
+          "quantity": 5,
+          "unitPrice": 220
+        }
+      ],
+      "total": 2000,
+      "createdBy": "Nadia Chowdhury",
+      "updatedAt": "2026-12-19T09:00:00.000Z"
+    }
+  ]
+}

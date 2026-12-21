@@ -1,0 +1,67 @@
+<div class="page-header">
+  <div>
+    <h1>{{ isEdit ? 'Edit product' : 'New product' }}</h1>
+    <a routerLink="/products" class="back-link">‹ Back to products</a>
+  </div>
+</div>
+
+<div class="alert alert-danger" *ngIf="loadError">{{ loadError }}</div>
+<p class="muted" *ngIf="loading">Loading product…</p>
+
+<form *ngIf="!loading && !loadError" class="card form-card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <div class="alert alert-danger" *ngIf="formErrors.length">
+    <div *ngFor="let message of formErrors">{{ message }}</div>
+  </div>
+
+  <div class="form-grid">
+    <div class="field">
+      <label for="sku">SKU</label>
+      <input id="sku" type="text" formControlName="sku" placeholder="ELE-1001" />
+      <app-field-error [control]="form.controls.sku" label="SKU"></app-field-error>
+    </div>
+
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" type="text" formControlName="name" />
+      <app-field-error [control]="form.controls.name" label="Name"></app-field-error>
+    </div>
+
+    <div class="field">
+      <label for="category">Category</label>
+      <select id="category" formControlName="categoryId">
+        <option [ngValue]="null" disabled>Choose a category</option>
+        <option *ngFor="let category of categories$ | async" [ngValue]="category.id">{{ category.name }}</option>
+      </select>
+      <app-field-error [control]="form.controls.categoryId" label="Category"></app-field-error>
+    </div>
+
+    <div class="field">
+      <label for="price">Price (€)</label>
+      <input id="price" type="number" min="0" step="0.01" formControlName="price" />
+      <app-field-error [control]="form.controls.price" label="Price"></app-field-error>
+    </div>
+
+    <div class="field">
+      <label for="quantity">Quantity in stock</label>
+      <input id="quantity" type="number" min="0" step="1" formControlName="quantity" />
+      <app-field-error [control]="form.controls.quantity" label="Quantity"></app-field-error>
+    </div>
+
+    <div class="field">
+      <label for="reorderLevel">Reorder level</label>
+      <input id="reorderLevel" type="number" min="0" step="1" formControlName="reorderLevel" />
+      <app-field-error [control]="form.controls.reorderLevel" label="Reorder level"></app-field-error>
+      <small class="muted">At or below this quantity the product counts as low stock.</small>
+    </div>
+  </div>
+
+  <label class="checkbox">
+    <input type="checkbox" formControlName="isActive" />
+    Available for ordering (active)
+  </label>
+
+  <div class="form-actions">
+    <a routerLink="/products" class="btn btn-outline">Cancel</a>
+    <button type="submit" class="btn btn-primary" [disabled]="saving">{{ saving ? 'Saving…' : 'Save product' }}</button>
+  </div>
+</form>

@@ -1,0 +1,101 @@
+<div class="page-header">
+  <div>
+    <h1>{{ isEdit ? 'Edit ' + poNumber : 'New purchase order' }}</h1>
+    <a routerLink="/purchase-orders" class="back-link">‹ Back to purchase orders</a>
+  </div>
+</div>
+
+<div class="alert alert-danger" *ngIf="loadError">{{ loadError }}</div>
+<p class="muted" *ngIf="loading">Loading…</p>
+
+<form *ngIf="!loading && !loadError" [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <div class="alert alert-danger" *ngIf="formErrors.length">
+    <div *ngFor="let message of formErrors">{{ message }}</div>
+  </div>
+
+  <div class="card form-card">
+    <div class="form-grid">
+      <div class="field">
+        <label for="supplier">Supplier</label>
+        <select id="supplier" formControlName="supplierId">
+          <option [ngValue]="null" disabled>Choose a supplier</option>
+          <option *ngFor="let supplier of suppliers$ | async" [ngValue]="supplier.id">{{ supplier.name }}</option>
+        </select>
+        <app-field-error [control]="form.controls.supplierId" label="Supplier"></app-field-error>
+      </div>
+
+      <div class="field">
+        <label for="notes">Notes</label>
+        <input id="notes" type="text" formControlName="notes" placeholder="Optional" />
+        <app-field-error [control]="form.controls.notes" label="Notes"></app-field-error>
+      </div>
+    </div>
+  </div>
+
+  <div class="card table-card">
+    <div class="card-title">
+      <h2>Products</h2>
+      <button type="button" class="btn btn-outline btn-sm" (click)="addLine()">+ Add product</button>
+    </div>
+
+    <div class="table-wrap">
+      <table formArrayName="lines">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th class="num">Quantity</th>
+            <th class="num">Unit price (€)</th>
+            <th class="num">Line total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- [formGroupName]="i" connects each row to lines.at(i).
+               No trackBy by index here: ngFor tracks each FormGroup object, so removing
+               a row removes the right DOM row instead of re-using it for another group. -->
+          <tr *ngFor="let line of lines.controls; let i = index" [formGroupName]="i">
+            <td>
+              <select formControlName="productId" aria-label="Product">
+                <option [ngValue]="null" disabled>Choose a product</option>
+                <option *ngFor="let product of productOptions(line)" [ngValue]="product.id">
+                  {{ product.sku }} · {{ product.name }}
+                </option>
+              </select>
+              <app-field-error [control]="line.controls.productId" label="Product"></app-field-error>
+            </td>
+            <td class="num">
+              <input type="number" min="1" step="1" formControlName="quantity" class="input-sm" aria-label="Quantity" />
+              <app-field-error [control]="line.controls.quantity" label="Quantity"></app-field-error>
+            </td>
+            <td class="num">
+              <input type="number" min="0" step="0.01" formControlName="unitPrice" class="input-sm" aria-label="Unit price" />
+              <app-field-error [control]="line.controls.unitPrice" label="Unit price"></app-field-error>
+            </td>
+            <td class="num">{{ lineTotal(line) | currency: 'EUR' }}</td>
+            <td class="actions">
+              <button type="button" class="btn btn-sm btn-danger-outline" (click)="removeLine(i)" aria-label="Remove line">
+                Remove
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="lines.length === 0">
+            <td colspan="5" class="center muted">No products yet. Click “Add product”.</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3" class="num"><strong>Total</strong></td>
+            <td class="num"><strong>{{ grandTotal | currency: 'EUR' }}</strong></td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <app-field-error [control]="lines" label="Products"></app-field-error>
+  </div>
+
+  <div class="form-actions">
+    <a routerLink="/purchase-orders" class="btn btn-outline">Cancel</a>
+    <button type="submit" class="btn btn-primary" [disabled]="saving">{{ saving ? 'Saving…' : 'Save as draft' }}</button>
+  </div>
+</form>

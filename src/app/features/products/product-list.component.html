@@ -1,0 +1,80 @@
+<div class="page-header">
+  <div>
+    <h1>Products</h1>
+    <p class="muted">Products, prices and stock levels.</p>
+  </div>
+  <a *appHasPermission="'product.manage'" routerLink="new" class="btn btn-primary">+ New product</a>
+</div>
+
+<div class="card filters">
+  <input type="search" placeholder="Search by name, SKU or category…" [formControl]="searchControl" />
+
+  <select [formControl]="categoryControl" aria-label="Category">
+    <option [ngValue]="null">All categories</option>
+    <option *ngFor="let category of categories$ | async" [ngValue]="category.id">{{ category.name }}</option>
+  </select>
+
+  <select [formControl]="stockControl" aria-label="Stock status">
+    <option value="">All stock levels</option>
+    <option value="in">In stock</option>
+    <option value="low">Low stock</option>
+    <option value="out">Out of stock</option>
+  </select>
+
+  <button type="button" class="btn btn-outline" (click)="clearFilters()">Clear</button>
+</div>
+
+<ng-container *ngIf="state$ | async as state">
+  <div class="alert alert-danger" *ngIf="state.error">
+    {{ state.error }}
+    <button type="button" class="btn btn-sm" (click)="goToPage(query.page)">Try again</button>
+  </div>
+
+  <div class="card table-card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="sortable" (click)="sortBy('sku')">SKU {{ sortIcon('sku') }}</th>
+            <th class="sortable" (click)="sortBy('name')">Name {{ sortIcon('name') }}</th>
+            <th class="sortable" (click)="sortBy('categoryName')">Category {{ sortIcon('categoryName') }}</th>
+            <th class="sortable num" (click)="sortBy('price')">Price {{ sortIcon('price') }}</th>
+            <th class="sortable num" (click)="sortBy('quantity')">Quantity {{ sortIcon('quantity') }}</th>
+            <th>Stock</th>
+            <th>Availability</th>
+            <th *appHasPermission="'product.manage'"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="state.loading">
+            <td colspan="8" class="center muted">Loading products…</td>
+          </tr>
+          <tr *ngIf="!state.loading && state.result && state.result.items.length === 0">
+            <td colspan="8" class="center muted">No products match these filters.</td>
+          </tr>
+          <tr *ngFor="let product of state.result?.items; trackBy: trackById" [class.row-muted]="!product.isActive">
+            <td class="mono">{{ product.sku }}</td>
+            <td>{{ product.name }}</td>
+            <td>{{ product.categoryName }}</td>
+            <td class="num">{{ product.price | currency: 'EUR' }}</td>
+            <td class="num">{{ product.quantity | number }}</td>
+            <td><span class="badge" [ngClass]="product | stockStatus: 'class'">{{ product | stockStatus }}</span></td>
+            <td>{{ product.isActive ? 'Active' : 'Inactive' }}</td>
+            <td *appHasPermission="'product.manage'" class="actions">
+              <a [routerLink]="[product.id, 'edit']" class="btn btn-sm">Edit</a>
+              <button type="button" class="btn btn-sm btn-danger-outline" (click)="delete(product)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <app-pagination
+      *ngIf="state.result as result"
+      [page]="result.page"
+      [pageSize]="result.pageSize"
+      [total]="result.total"
+      (pageChange)="goToPage($event)"
+    ></app-pagination>
+  </div>
+</ng-container>

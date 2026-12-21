@@ -1,0 +1,29 @@
+<ng-container *ngIf="user$ | async as user">
+  <header class="topbar">
+    <button type="button" class="menu-toggle" aria-label="Toggle menu" (click)="menuOpen = !menuOpen">☰</button>
+    <a routerLink="/dashboard" class="brand">Inventory &amp; PO</a>
+
+    <div class="user">
+      <span class="user-name">{{ user.fullName }}</span>
+      <span class="badge badge-info">{{ user.role | roleLabel }}</span>
+      <button type="button" class="btn btn-outline btn-sm" (click)="logout()">Log out</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" [class.open]="menuOpen">
+      <a
+        *ngFor="let item of navItems$ | async"
+        [routerLink]="item.path"
+        routerLinkActive="active"
+        (click)="menuOpen = false"
+      >
+        {{ item.label }}
+      </a>
+    </nav>
+
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</ng-container>

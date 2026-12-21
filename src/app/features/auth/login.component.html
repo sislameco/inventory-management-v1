@@ -1,0 +1,36 @@
+<div class="login-page">
+  <form class="card login-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <h1>Sign in</h1>
+    <p class="muted">Inventory and Purchase Order Management</p>
+
+    <div class="alert alert-danger" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" type="text" formControlName="username" autocomplete="username" />
+      <app-field-error [control]="form.controls.username" label="Username"></app-field-error>
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" autocomplete="current-password" />
+      <app-field-error [control]="form.controls.password" label="Password"></app-field-error>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block" [disabled]="submitting">
+      {{ submitting ? 'Signing in…' : 'Sign in' }}
+    </button>
+
+    <div class="demo">
+      <p class="muted">Demo accounts (click to fill in):</p>
+      <button
+        *ngFor="let account of demoAccounts"
+        type="button"
+        class="btn btn-outline btn-sm"
+        (click)="useAccount(account)"
+      >
+        {{ account.role }}
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,31 @@
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--primary-light), var(--bg));
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+
+  h1 {
+    margin: 0;
+  }
+}
+
+.demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+
+  p {
+    width: 100%;
+    margin: 0;
+  }
+}
